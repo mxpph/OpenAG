@@ -162,25 +162,14 @@ namespace autofuncs
 	static void handle_ducktap(usercmd_t* cmd)
 	{
 		static bool s_duck_was_down_last_frame = false;
-		static bool should_release_duck;
 
-		bool duck_is_pressed = false;
-
-		if (in_duck.state & 1)
-			duck_is_pressed = true;
-		else
-			duck_is_pressed = false;
-
-		should_release_duck = (!player.onground && !player.inwater && player.walking && !duck_is_pressed);
+		bool should_release_duck = (!player.onground && !player.inwater && player.walking);
 
 		if (s_duck_was_down_last_frame && player.onground && !player.inwater && player.walking)
 			should_release_duck = true;
 
-		if (should_release_duck)
-		{
+		if ((should_release_duck && !(in_duck.state & 1)) || (should_release_duck && player.onground))
 			cmd->buttons &= ~IN_DUCK;
-			in_duck.state &= 0;
-		}
 
 		s_duck_was_down_last_frame = ((cmd->buttons & IN_DUCK) != 0);
 	}

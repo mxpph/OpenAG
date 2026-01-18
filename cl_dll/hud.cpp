@@ -92,6 +92,7 @@ cvar_t *cl_viewrollangle;
 cvar_t *cl_viewrollspeed;
 cvar_t *cl_bob_angled;
 cvar_t *hud_watermark;
+cvar_t* cl_disable_damage_roll;
 
 void ShutdownInput (void);
 
@@ -500,6 +501,7 @@ void CHud :: Init( void )
 	cl_viewrollangle = CVAR_CREATE ( "cl_viewrollangle", "0", FCVAR_CLIENTDLL | FCVAR_ARCHIVE );
 	cl_viewrollspeed = CVAR_CREATE ( "cl_viewrollspeed", "300", FCVAR_CLIENTDLL | FCVAR_ARCHIVE );
 	cl_bob_angled = CVAR_CREATE ( "cl_bob_angled", "0", FCVAR_CLIENTDLL | FCVAR_ARCHIVE );
+	cl_disable_damage_roll = CVAR_CREATE( "cl_disable_damage_roll", "0", FCVAR_CLIENTDLL | FCVAR_ARCHIVE );
 
 	hud_watermark = CVAR_CREATE ( "hud_watermark", "1", FCVAR_CLIENTDLL | FCVAR_ARCHIVE );
 

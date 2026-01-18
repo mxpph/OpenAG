@@ -358,7 +358,8 @@ void UnicodeTextImage::initInterfaces()
 
 bool UnicodeTextImage::shouldFallback()
 {
-	return !g_bSurfaceLoaded;
+	return true;
+	// return !g_bSurfaceLoaded;
 }
 
 UnicodeTextImage::HFont UnicodeTextImage::createFont(const char *fontName, int tall, int weight)

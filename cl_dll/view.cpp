@@ -723,10 +723,13 @@ void V_CalcNormalRefdef ( struct ref_params_s *pparams )
 	}
 
 	// Add in the punchangle, if any
-	VectorAdd ( pparams->viewangles, pparams->punchangle, pparams->viewangles );
+	extern cvar_t* cl_disable_damage_roll;
+	if (cl_disable_damage_roll->value == 0.0)
+		VectorAdd ( pparams->viewangles, pparams->punchangle, pparams->viewangles );
 
 	// Include client side punch, too
-	VectorAdd ( pparams->viewangles, (float *)&ev_punchangle, pparams->viewangles);
+	if (cl_disable_damage_roll->value == 0.0)
+		VectorAdd ( pparams->viewangles, (float *)&ev_punchangle, pparams->viewangles);
 
 	V_DropPunchAngle ( pparams->frametime, (float *)&ev_punchangle );
 
